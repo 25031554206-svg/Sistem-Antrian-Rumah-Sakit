@@ -1,0 +1,190 @@
+#:kivy 2.1.0
+<Pendaftaran>:
+    MDFloatLayout:
+        md_bg_color: ("#ffffff")
+
+
+        ScrollView:
+            size_hint_y: 0.92
+            pos_hint: {"top": 0.92}
+
+            MDBoxLayout:
+                orientation: "vertical"
+                adaptive_height: True
+                spacing: 30
+                padding: 0, 90, 0, 40
+
+                MDCard:
+                    size_hint: 0.55, None
+                    height: self.minimum_height
+                    pos_hint: {"center_x": 0.5}
+                    md_bg_color: ("#ffffff")
+                    padding: 40
+                    elevation: 0.5
+                    adaptive_height: True
+
+                    MDBoxLayout:
+                        orientation: "vertical"
+                        spacing: 20
+                        adaptive_height: True
+
+                        MDLabel:
+                            text: "DATA PASIEN"
+                            halign: "center"
+                            font_name: "Monradok"
+                            font_size: "30sp"
+                            adaptive_height: True
+                            theme_text_color: "Custom"
+                            text_color: ("#353536")
+
+                        # ================= NAMA =================
+
+                        MDGridLayout:
+                            cols: 2
+                            spacing: 12
+                            col_default_width: "220dp"
+                            col_force_default: True
+                            size_hint_y: None
+                            height: "70dp"
+
+                            MDLabel:
+                                text: "NAMA LENGKAP"
+                                font_name: "Glacial"
+                                font_size: "20sp"
+                                halign: "left"
+                                text_size: self.size
+                                padding: [40, 0]
+
+                            MDTextField:
+                                id: nama
+                                hint_text: "Masukkan nama lengkap"
+                                mode: "rectangle"
+
+                        # ================= UMUR =================
+
+                        MDGridLayout:
+                            cols: 2
+                            spacing: 12
+                            col_default_width: "220dp"
+                            col_force_default: True
+                            size_hint_y: None
+                            height: "70dp"
+
+                            MDLabel:
+                                text: "UMUR"
+                                font_name: "Glacial"
+                                font_size: "20sp"
+                                halign: "left"
+                                text_size: self.size
+                                padding: [40, 0]
+
+                            MDTextField:
+                                id: umur
+                                hint_text: "Masukkan hanya angka"
+                                mode: "rectangle"
+
+                        # ================= JENIS KELAMIN =================
+
+                        MDGridLayout:
+                            cols: 2
+                            spacing: 12
+                            col_default_width: "220dp"
+                            col_force_default: True
+                            size_hint_y: None
+                            height: "70dp"
+
+                            MDLabel:
+                                text: "JENIS KELAMIN"
+                                font_name: "Glacial"
+                                font_size: "20sp"
+                                halign: "left"
+                                text_size: self.size
+                                padding: [40, 0]
+
+                            MDDropDownItem:
+                                id: jk_dropdown
+                                text: "Pilih Jenis Kelamin"
+                                pos_hint: {"center_y": .5}
+                                on_release: root.buka_dropdown_jk()
+
+                        # ================= KELUHAN UTAMA =================
+
+                        MDLabel:
+                            text: "KELUHAN UTAMA"
+                            font_name: "Glacial"
+                            bold: True
+                            font_size: "20sp"
+                            adaptive_height: True
+                            padding: [40, 0]
+
+                        MDBoxLayout:
+                            id: box_keluhan
+                            orientation: "vertical"
+                            adaptive_height: True
+                            spacing: 10
+
+                        # ================= GEJALA BAHAYA =================
+
+                        MDLabel:
+                            text: "GEJALA BAHAYA"
+                            font_name: "Glacial"
+                            bold: True
+                            font_size: "20sp"
+                            adaptive_height: True
+                            padding: [40, 0]
+
+                        MDBoxLayout:
+                            id: box_gejala
+                            orientation: "vertical"
+                            adaptive_height: True
+                            spacing: 10
+
+                        # ================= KONDISI ANAK =================
+
+                        MDLabel:
+                            text: "KONDISI ANAK"
+                            font_name: "Glacial"
+                            bold: True
+                            font_size: "20sp"
+                            adaptive_height: True
+                            padding: [40, 0]
+
+                        MDBoxLayout:
+                            id: box_kondisi
+                            orientation: "vertical"
+                            adaptive_height: True
+                            spacing: 10
+
+                        Widget:
+                            size_hint_y: None
+                            height: "20dp"
+
+                        MDRaisedButton:
+                            text: "DAFTAR"
+                            size_hint_x: 0.3
+                            pos_hint: {"center_x": 0.5}
+                            md_bg_color: ("#44549b")
+                            text_color: ("#ffffff")
+                            on_release:
+                                root.validasi_form()
+        
+        #Tombol kembali ke beranda
+        MDCard:
+            size_hint: 0.09, 0.06
+            pos_hint: {"center_x": 0.06, "center_y": 0.87}
+            md_bg_color: ("#d93838")
+            radius: [20, 20, 20, 20]
+            FloatLayout:
+                MDTextButton:
+                    text: "Kembali"
+                    halign: "center"
+                    font_size: "18sp"
+                    font_name: "Monradok"
+                    pos_hint: {"center_x": 0.5, "center_y": 0.5}
+                    color: ("#ffffff")
+                    on_release:
+                        root.manager.current = "beranda"
+
+
+            
+

@@ -1,0 +1,36 @@
+#:kivy 2.1.0
+<Berhasil>:
+    MDFloatLayout:
+        md_bg_color: ("#ffffff")
+
+        MDIcon:
+            icon: "check-circle"
+            theme_text_color: "Custom"
+            text_color: ("#44549b")
+            font_size: "120sp"
+            pos_hint: {"center_x": 0.5, "center_y": 0.65}
+
+        MDLabel:
+            text: "Pendaftaran Pasien Berhasil"
+            halign: "center"
+            font_name: "TTSlabs"
+            font_size: "34sp"
+            theme_text_color: "Custom"
+            text_color: ("#44549b")
+            pos_hint: {"center_y": 0.45}
+
+        MDRaisedButton:
+            text: "KEMBALI KE BERANDA"
+            pos_hint: {"center_x": 0.35, "center_y": 0.3}
+            md_bg_color: ("#44549b")
+
+            on_release:
+                root.manager.current = "beranda"
+
+        MDRaisedButton:
+            text: "CEK ANTRIAN"
+            pos_hint: {"center_x": 0.65, "center_y": 0.3}
+            md_bg_color: ("#44549b")
+
+            on_release:
+                root.manager.current = "antrian"

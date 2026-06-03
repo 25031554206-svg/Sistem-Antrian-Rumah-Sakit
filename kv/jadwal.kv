@@ -1,0 +1,266 @@
+#:kivy 2.1.0
+#:import dp kivy.metrics.dp
+#:import sp kivy.metrics.sp
+
+<RoundedMenuButton@MDRaisedButton>:
+    md_bg_color: "#d93838"
+    theme_text_color: "Custom"
+    text_color: "#ffffff"
+    font_name: "TTSlabs"
+    font_size: "18sp"
+    elevation: 0
+    radius: [8, 8, 8, 8]
+
+<DoctorScheduleCard@MDCard>:
+    doctor_name: ""
+    doctor_role: ""
+    doctor_day: ""
+    doctor_time: ""
+    doctor_room: ""
+
+    size_hint: None, None
+    size: 560 * app.ui_scale, 175 * app.ui_scale
+    radius: [12 * app.ui_scale, 12 * app.ui_scale, 12 * app.ui_scale, 12 * app.ui_scale]
+    md_bg_color: "#f5f5f5"  # Light gray background for visibility
+    elevation: 0  # Remove shadow
+    padding: 0
+    orientation: "vertical"
+
+    MDFloatLayout:
+
+        MDBoxLayout:
+            size_hint: None, 1
+            width: 8
+            pos_hint: {"x": 0, "y": 0}
+            md_bg_color: "#38b4d9"
+
+        MDLabel:
+            text: "+"
+            font_name: "TTSlabs"
+            font_size: "32sp"
+            theme_text_color: "Custom"
+            text_color: "#171151"
+            halign: "center"
+            valign: "middle"
+            size_hint: None, None
+            size: 46 * app.ui_scale, 46 * app.ui_scale
+            pos_hint: {"x": 0.045, "top": 0.875}
+
+        MDLabel:
+            text: root.doctor_name
+            font_name: "TTSlabs"
+            font_size: "18sp"
+            theme_text_color: "Custom"
+            text_color: "#171151"
+            halign: "left"
+            valign: "middle"
+            size_hint: None, None
+            size: 430 * app.ui_scale, 32 * app.ui_scale
+            pos_hint: {"x": 0.160, "top": 0.850}
+            max_lines: 1
+            shorten: False
+
+        MDLabel:
+            text: root.doctor_role
+            font_name: "TTSlabs"
+            font_size: "13sp"
+            theme_text_color: "Custom"
+            text_color: "#5f6475"
+            halign: "left"
+            valign: "middle"
+            size_hint: None, None
+            size: 430, 26
+            pos_hint: {"x": 0.160, "top": 0.665}
+
+        MDBoxLayout:
+            size_hint: None, None
+            size: 470, 1
+            pos_hint: {"x": 0.075, "top": 0.535}
+            md_bg_color: "#dfeaf2"
+
+        MDLabel:
+            text: "Hari"
+            font_name: "TTSlabs"
+            font_size: "13sp"
+            theme_text_color: "Custom"
+            text_color: "#5f6475"
+            halign: "left"
+            valign: "middle"
+            size_hint: None, None
+            size: 120, 24
+            pos_hint: {"x": 0.070, "top": 0.415}
+
+        MDLabel:
+            text: root.doctor_day
+            font_name: "Glacial"
+            font_size: "15sp"
+            theme_text_color: "Custom"
+            text_color: "#171151"
+            halign: "left"
+            valign: "middle"
+            size_hint: None, None
+            size: 240, 34
+            pos_hint: {"x": 0.070, "top": 0.255}
+
+        MDLabel:
+            text: "Jam"
+            font_name: "TTSlabs"
+            font_size: "13sp"
+            theme_text_color: "Custom"
+            text_color: "#5f6475"
+            halign: "left"
+            valign: "middle"
+            size_hint: None, None
+            size: 100, 24
+            pos_hint: {"x": 0.475, "top": 0.415}
+
+        MDLabel:
+            text: root.doctor_time
+            font_name: "Glacial"
+            font_size: "16sp"
+            theme_text_color: "Custom"
+            text_color: "#171151"
+            halign: "left"
+            valign: "middle"
+            size_hint: None, None
+            size: 180, 34
+            pos_hint: {"x": 0.475, "top": 0.255}
+
+        MDLabel:
+            text: root.doctor_room
+            font_name: "TTSlabs"
+            font_size: "11sp"
+            theme_text_color: "Custom"
+            text_color: "#171151"
+            halign: "center"
+            valign: "middle"
+            size_hint: None, None
+            size: 185, 34
+            pos_hint: {"right": 0.955, "top": 0.397}
+            canvas.before:
+                Color:
+                    rgba: 0.94, 0.98, 1, 1
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [10, 10, 10, 10]
+                Color:
+                    rgba: 0.74, 0.88, 0.93, 1
+                Line:
+                    rounded_rectangle: self.x, self.y, self.width, self.height, 10
+                    width: 1
+
+<JadwalDokter>:
+    name: "jadwal_dokter"
+
+    MDFloatLayout:
+        md_bg_color: "#ffffff"
+
+        Image:
+            source: "kv/asset/foto/bg.jpeg"
+            allow_stretch: True
+            keep_ratio: False
+            size_hint: 1, 1
+            pos_hint: {"x": 0, "y": 0}
+            opacity: 0.16
+
+        MDLabel:
+            text: "Jadwal Dokter Poli Anak"
+            font_name: "TTSlabs"
+            font_size: sp(42 * app.ui_scale)
+            theme_text_color: "Custom"
+            text_color: "#171151"
+            halign: "center"
+            valign: "middle"
+            size_hint: None, None
+            size: 1000 * app.ui_scale, 65 * app.ui_scale
+            pos_hint: {"center_x": 0.5, "top": 0.910}
+            max_lines: 1
+            shorten: False
+
+        MDLabel:
+            text: "Pilih jadwal pemeriksaan sesuai kebutuhan pasien"
+            font_name: "Monradok"
+            font_size: "17sp"
+            theme_text_color: "Custom"
+            text_color: "#171151"
+            halign: "center"
+            valign: "middle"
+            size_hint: None, None
+            size: 900, 35
+            pos_hint: {"center_x": 0.5, "top": 0.845}
+            max_lines: 1
+            shorten: False
+
+        MDCard:
+            id: card_jam_pelayanan
+            size_hint: None, None
+            size: dp(1080) * app.ui_scale, dp(58) * app.ui_scale
+            pos_hint: {"center_x": 0.5, "top": 0.755}
+            radius: [10 * app.ui_scale] * 4
+            md_bg_color: "#f4f1f1"
+            elevation: 0
+            padding: 20 * app.ui_scale, 0
+
+            MDBoxLayout:
+                orientation: "horizontal"
+                spacing: 35
+                padding: 25, 0
+
+                MDLabel:
+                    text: "Jam pelayanan: Senin - Sabtu"
+                    font_name: "TTSlabs"
+                    font_size: "20sp"
+                    theme_text_color: "Custom"
+                    text_color: "#171151"
+                    halign: "center"
+                    valign: "middle"
+                    max_lines: 1
+                    shorten: False
+
+        DoctorScheduleCard:
+            id: card_ayu
+            doctor_name: "dr. Ayu Lestari, Sp.A"
+            doctor_role: "Dokter Spesialis Anak"
+            doctor_day: "Senin & Rabu"
+            doctor_time: "08.00 - 12.30"
+            doctor_room: "Ruang Poli Anak 01"
+            pos_hint: {"center_x": 0.305, "top": 0.625}
+
+        DoctorScheduleCard:
+            id: card_bima
+            doctor_name: "dr. Bima Prasetya, Sp.A"
+            doctor_role: "Dokter Spesialis Anak"
+            doctor_day: "Selasa & Kamis"
+            doctor_time: "08.00 - 12.30"
+            doctor_room: "Ruang Poli Anak 02"
+            pos_hint: {"center_x": 0.695, "top": 0.625}
+
+        DoctorScheduleCard:
+            id: card_citra
+            doctor_name: "dr. Citra Maharani, Sp.A(K)"
+            doctor_role: "Konsultan Tumbuh Kembang Anak"
+            doctor_day: "Senin - Jumat"
+            doctor_time: "08.00 - 11.00"
+            doctor_room: "Ruang Konsultasi Anak"
+            pos_hint: {"center_x": 0.305, "top": 0.375}
+
+        DoctorScheduleCard:
+            id: card_damar
+            doctor_name: "dr. Damar Nugroho, Sp.A"
+            doctor_role: "Dokter Spesialis Anak"
+            doctor_day: "Sabtu"
+            doctor_time: "08.00 - 12.00"
+            doctor_room: "Ruang Poli Anak 01"
+            pos_hint: {"center_x": 0.695, "top": 0.375}
+
+        RoundedMenuButton:
+            text: "Kembali"
+            text_color: "#ffffff"
+            size_hint: None, None
+            size: 190 * app.ui_scale, 45 * app.ui_scale
+            font_size: sp(18 * app.ui_scale)
+            pos_hint: {"center_x": 0.5, "y": 0.055}
+            md_bg_color: "#d93838"
+            on_release:
+                root.manager.current = "beranda"

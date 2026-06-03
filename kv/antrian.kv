@@ -1,0 +1,157 @@
+#:kivy 2.1.0
+<Antrian>:
+    MDFloatLayout:
+        md_bg_color: ("#F5F6FA")
+
+        # ================= PASIEN DIPERIKSA =================
+        MDCard:
+            size_hint: 0.85, 0.32
+            pos_hint: {"center_x": 0.5, "top": 0.83}
+            radius: [15, 15, 15, 15]
+            elevation: 2
+            md_bg_color: ("#ffffff")
+            padding: 25
+
+            MDBoxLayout:
+                orientation: "vertical"
+                spacing: 15
+
+                MDLabel:
+                    text: "PASIEN SEDANG DIPERIKSA"
+                    halign: "center"
+                    font_name: "Monradok"
+                    bold: True
+                    font_size: "24sp"
+                    theme_text_color: "Custom"
+                    text_color: ("#44549b")
+                    adaptive_height: True
+
+                MDSeparator:
+
+                MDGridLayout:
+                    cols: 2
+                    spacing: "20dp"
+                    padding: [0, 15, 0, 0]
+
+                    MDLabel:
+                        text: "Nomor Antrian :"
+                        font_name: "Glacial"
+                        bold: True
+                        font_size: "18sp"
+                        #height: "5dp"
+                        halign: "left"
+                        #size_hint_y: 0.3
+
+                    MDLabel:
+                        id: nomor_diperiksa
+                        text: "-"
+                        font_name: "Glacial"
+                        font_size: "18sp"
+                        #height: "5dp"
+                        #size_hint_y: 0.3
+                        halign: "left"
+
+                    MDLabel:
+                        text: "Nama Pasien    :"
+                        font_name: "Glacial"
+                        bold: True
+                        font_size: "18sp"
+                        #height: "5dp"
+                        halign: "left"
+                        #size_hint_y: 0.33
+
+                    MDLabel:
+                        id: nama_diperiksa
+                        text: "-"
+                        font_name: "Glacial"
+                        font_size: "18sp"
+                        #height: "5dp"
+                        #size_hint_y: 0.33
+                        halign: "left"
+
+                    MDLabel:
+                        text: "Kategori            :"
+                        font_name: "Glacial"
+                        bold: True
+                        font_size: "18sp"
+                        #height: "5dp"
+                        halign: "left"
+                        #size_hint_y: 0.26
+
+                    MDLabel:
+                        id: kategori_diperiksa
+                        text: "-"
+                        font_name: "Glacial"
+                        font_size: "18sp"
+                        #height: "5dp"
+                        #size_hint_y: 0.26
+                        halign: "left"
+
+                Widget:
+
+                MDRaisedButton:
+                    text: "SELESAI PEMERIKSAAN"
+                    pos_hint: {"center_x": 0.5}
+                    size_hint_x: 0.4
+                    md_bg_color: ("#44549b")
+                    text_color: ("#ffffff")
+                    on_release:
+                        root.selesai_btn()
+
+        # ================= DAFTAR ANTRIAN =================
+        MDCard:
+            size_hint: 0.85, 0.42
+            pos_hint: {"center_x": 0.5, "y": 0.05}
+            radius: [15, 15, 15, 15]
+            elevation: 2
+            md_bg_color: ("#ffffff")
+            padding: 25
+
+            MDBoxLayout:
+                orientation: "vertical"
+                spacing: 15
+
+                MDBoxLayout:
+                    orientation: "horizontal"
+                    adaptive_height: True
+                    spacing: 15
+
+                    MDLabel:
+                        text: "DAFTAR ANTRIAN PASIEN"
+                        font_name: "Monradok"
+                        bold: True
+                        font_size: "24sp"
+                        theme_text_color: "Custom"
+                        text_color: ("#44549b")
+
+                    MDRaisedButton:
+                        text: "PANGGIL PASIEN"
+                        size_hint_x: 0.28
+                        md_bg_color: ("#44549b")
+                        text_color: ("#ffffff")
+                        on_release:
+                            root.panggil_pasien_btn()
+
+                MDSeparator:
+
+                ScrollView:
+
+                    MDList:
+                        id: daftar_antrian
+
+        #Tombol kembali ke beranda
+        MDCard:
+            size_hint: 0.05, 0.06
+            pos_hint: {"center_x": 0.04, "center_y": 0.87}
+            md_bg_color: ("#d93838")
+            radius: [20, 20, 20, 20]
+            FloatLayout:
+                MDIconButton:
+                    icon: "arrow-left"
+                    pos_hint: {"center_x": 0.5, "center_y": 0.5}
+                    theme_icon_color: "Custom"
+                    icon_color: 1, 1, 1, 1
+                    on_release:
+                        root.manager.current = "beranda"
+                
+                    

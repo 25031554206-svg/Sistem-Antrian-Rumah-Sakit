@@ -1,0 +1,241 @@
+#:kivy 2.1.0
+#:import dp kivy.metrics.dp
+#:import sp kivy.metrics.sp
+
+<RoundedButton@Button>:
+    md_bg_color: "#ffffff"
+    theme_text_color: "Custom"
+    text_color: "#171151"
+    font_name: "MontserratBold"
+    font_size: sp(18 * app.ui_scale)
+    elevation: 0
+    radius: [8 * app.ui_scale, 8 * app.ui_scale, 8 * app.ui_scale, 8 * app.ui_scale]
+
+
+<Beranda>:
+    MDFloatLayout:
+        md_bg_color: "#ffffff"
+
+        # Background image
+        Image:
+            source: "kv/asset/foto/bg.jpeg"
+            allow_stretch: True
+            keep_ratio: False
+            size_hint: 1, 0.855
+            pos_hint: {"x": 0, "y": 0}
+
+        MDBoxLayout:
+            size_hint: 1, 0.855
+            pos_hint: {"x": 0, "y": 0}
+            md_bg_color: 1, 1, 1, 0.38
+
+        # Header putih
+        MDBoxLayout:
+            size_hint: 1, 0.145
+            pos_hint: {"x": 0, "top": 1}
+            md_bg_color: "#ffffff"
+
+        # Logo + Nama RS
+        BoxLayout:
+            orientation: "horizontal"
+            size_hint: None, None
+            height: 90 * app.ui_scale
+            width: 280 * app.ui_scale
+            pos_hint: {"x": 0.03, "top": 0.97}
+            spacing: 10 * app.ui_scale
+
+            Image:
+                source: "kv/asset/foto/logo.jpeg"
+                allow_stretch: True
+                keep_ratio: True
+                size_hint: None, None
+                size: 88 * app.ui_scale, 88 * app.ui_scale
+                pos_hint: {"x": 0.028, "top": 0.95}
+
+            BoxLayout:
+                orientation: "vertical"
+                size_hint: None, None
+                width: 200 * app.ui_scale
+                height: 80 * app.ui_scale
+                spacing: 0 * app.ui_scale
+                padding: 0
+
+                MDLabel:
+                    text: "PELITA"
+                    font_name: "MontserratBold"
+                    font_size: sp(19 * app.ui_scale)
+                    theme_text_color: "Custom"
+                    text_color: "#0c3877"
+                    halign: "left"
+                    valign: "middle"
+                    text_size: self.size
+                    bold: True
+
+                MDLabel:
+                    text: "NUSANTARA"
+                    font_name: "MontserratBold"
+                    font_size: sp(19 * app.ui_scale)
+                    theme_text_color: "Custom"
+                    text_color: "#0c3877"
+                    halign: "left"
+                    valign: "middle"
+                    text_size: self.size
+                    bold: True
+
+        # Label Poli Anak pojok kanan atas
+        MDLabel:
+            text: "POLI ANAK"
+            size_hint: None, None
+            size: 180 * app.ui_scale, 35 * app.ui_scale
+            pos_hint: {"right": 0.955, "top": 0.930}
+            theme_text_color: "Custom"
+            text_color: "#000000"
+            font_name: "MontserratBold"
+            font_size: sp(15 * app.ui_scale)
+            bold: True
+            halign: "center"
+            valign: "middle"
+            text_size: self.size
+
+
+        MDBoxLayout:
+            size_hint: None, None
+            size: 130 * app.ui_scale, 3 * app.ui_scale
+            pos_hint: {"right": 0.940, "top": 0.898}
+            md_bg_color: "#38b4d9"
+
+        # Judul teks kanan
+        MDLabel:
+            text: "Selamat datang di RS Pelita Nusantara"
+            pos_hint: {"right": 0.90, "center_y": 0.78}
+            bold: True
+            text_color: ("#171151")
+            theme_text_color: "Custom"
+            font_size: '22sp'                        
+            halign: "right"
+            font_name: "MontserratBold"
+
+        Label:
+            text: "Layanan Cepat dan Tepat\nUntuk Kesehatan Anak Anda"
+            font_size: '50sp'
+            font_name: "TradeGothicBold"
+            bold: True
+            color: ("#171151")
+            size_hint: None, None
+            pos_hint: {"right": 0.70, "center_y": 0.69}
+            halign: "right"
+
+        Label:
+            text: "Sehat Ceria Bersama Poli Anak"
+            font_size: '22sp'
+            bold: True
+            color:("#171151")
+            font_name: "MontserratBold"
+            size_hint: None, None
+            pos_hint: {"right": 0.79, "center_y": 0.60}
+            halign: "right"
+
+        # Tombol bawah clickable penuh
+        MDCard:
+            size_hint: 0.13, 0.2
+            pos_hint: {"x": 0.15, "center_y": 0.20} 
+            md_bg_color: ("#38b4d9")   
+            radius: [22, 22, 22, 22]  
+            elevation: 0
+            ripple_behavior: True
+            on_release:
+                root.manager.current = "pendaftaran"
+
+            FloatLayout:
+                MDIcon:
+                    icon: "clipboard-text"
+                    theme_text_color: "Custom"
+                    text_color: 1,1,1,1
+                    font_size: "40sp"
+                    pos_hint: {"center_x": 0.5, "center_y": 0.68}
+
+                MDLabel:
+                    text: "Pendaftaran"
+                    halign: "center"
+                    font_size: "20sp"
+                    font_name: "Monradok"
+                    pos_hint: {"center_x": 0.5, "center_y": 0.4}
+                    color: ("#ffffff")
+
+        MDCard:
+            size_hint: 0.13, 0.2
+            pos_hint: {"x": 0.35, "center_y": 0.20} 
+            md_bg_color: ("#38b4d9")   
+            radius: [22, 22, 22, 22]  
+            elevation: 0
+            ripple_behavior: True
+            on_release:
+                root.manager.current = "antrian"
+
+            FloatLayout:
+                MDIcon:
+                    icon: "account-clock"
+                    theme_text_color: "Custom"
+                    text_color: 1,1,1,1
+                    font_size: "40sp"
+                    pos_hint: {"center_x": 0.5, "center_y": 0.68}
+
+                MDLabel:
+                    text: "Cek Antrian"
+                    halign: "center"
+                    font_size: "20sp"
+                    font_name: "Monradok"
+                    pos_hint: {"center_x": 0.5, "center_y": 0.4}
+                    color: ("#ffffff")
+
+        MDCard:
+            size_hint: 0.13, 0.2
+            pos_hint: {"x": 0.55, "center_y": 0.20} 
+            md_bg_color: ("#38b4d9")   
+            radius: [22, 22, 22, 22]  
+            elevation: 0
+            ripple_behavior: True
+            on_release:
+                root.manager.current = "jadwal_dokter"
+
+            FloatLayout:
+                MDIcon:
+                    icon: "calendar-month"
+                    theme_text_color: "Custom"
+                    text_color: 1,1,1,1
+                    font_size: "40sp"
+                    pos_hint: {"center_x": 0.5, "center_y": 0.68}
+
+                MDLabel:
+                    text: "Jadwal\nPraktik"
+                    halign: "center"
+                    font_size: "20sp"
+                    font_name: "Monradok"
+                    pos_hint: {"center_x": 0.5, "center_y": 0.37}
+                    color: ("#ffffff")
+
+        MDCard:
+            size_hint: 0.13, 0.2
+            pos_hint: {"x": 0.75, "center_y": 0.20} 
+            md_bg_color: ("#38b4d9")   
+            radius: [22, 22, 22, 22]  
+            elevation: 0
+            ripple_behavior: True
+            on_release:
+                root.manager.current = "riwayat"
+
+            FloatLayout:
+                MDIcon:
+                    icon: "history"
+                    theme_text_color: "Custom"
+                    text_color: 1,1,1,1
+                    font_size: "40sp"
+                    pos_hint: {"center_x": 0.5, "center_y": 0.68}
+
+                MDLabel:
+                    text: "Riwayat\nPasien"
+                    halign: "center"
+                    font_size: "20sp"
+                    font_name: "Monradok"
+                    pos_hint: {"center_x": 0.5, "center_y": 0.37}
+                    color: ("#ffffff")
